@@ -1,0 +1,25 @@
+services:
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/mysql_root_password
+      MYSQL_DATABASE: Salvador_Matus_Eliam
+      MYSQL_USER: app_user
+      MYSQL_PASSWORD_FILE: /run/secrets/mysql_password
+    secrets:
+      - mysql_root_password
+      - mysql_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./config/mycnf.cnf:/etc/mysql/conf.d/mycnf.cnf
+
+secrets:
+  mysql_root_password:
+    file: ./secrets/root_pwd.txt
+  mysql_password:
+    file: ./secrets/app_pwd.txt
+
+volumes:
+  mysql_data:

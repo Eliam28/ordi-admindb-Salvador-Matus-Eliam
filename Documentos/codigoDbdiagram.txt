@@ -1,0 +1,102 @@
+table producto {
+  id int [pk]
+  nombre varchar(50)
+  codigo number
+  descriptcion text
+  precio number
+  fecha_creacion date
+  fecha_actualizacion date
+  quien_creo varchar(50)
+  quien_actualizo varchar(50)
+  estado boolean
+}
+
+table almacen {
+  id int [pk]
+  nombre varchar(50)
+  ciudad varchar(50)
+  fecha_creacion date
+  fecha_actualizacion date
+  quien_creo varchar(50)
+  quien_actualizo varchar(50)
+  estado boolean
+}
+
+table empleado {
+  id int [pk]
+  nombre varchar(50)
+  apellido varchar(50)
+  correo varchar(50)
+  fecha_creacion date
+  fecha_actualizacion date
+  quien_creo varchar(50)
+  quien_actualizo varchar(50)
+  estado boolean
+}
+
+table clinetes {
+  id int [pk]
+  numero int 
+  correo varchar(50)
+  fecha_creacion date
+  fecha_actualizacion date
+  quien_creo varchar(50)
+  quien_actualizo varchar(50)
+  estado boolean
+}
+
+table provedores {
+  id int [pk]
+  numero int 
+  correo varchar(50)
+  fecha_creacion date
+  fecha_actualizacion date
+  quien_creo varchar(50)
+  quien_actualizo varchar(50)
+  estado boolean
+}
+
+table compra {
+  id int [pk]
+  cantidad int
+  fecha_pedido date
+  fecha_actualizacion date
+  total int
+  id_empleado int [ref :> empleado.id]
+  id_provedores int [ref :> provedores.id]
+  fecha_creacion date
+  quien_actaulizo varchar(50)
+  estado boolean
+  
+}
+
+table pedido {
+  id int [pk]
+  cantidad int
+  fecha_pedido date
+  fecha_actualizacion date
+  total int
+  id_empleado int [ref :> empleado.id]
+  id_cliente int [ref :> clinetes.id]
+  fecha_creacion date
+  quien_actaulizo varchar(50)
+  estado boolean
+}
+
+table producto_almacen {
+  id int [pk, increment]
+  id_producto int [ref :> producto.id]
+  id_alamacen int [ref :> almacen.id]
+}
+
+table compra_producto {
+  id int [pk, increment]
+  id_producto int [ref :> producto.id]
+  id_compra int  [ref:> compra.id]
+}
+
+table pedido_producto {
+  id int [pk, increment]
+  id_producto int [ref :> producto.id]
+  id_pedido int  [ref:> pedido.id]
+}
